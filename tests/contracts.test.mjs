@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {fileURLToPath} from 'node:url';
 import {createPlanner,physicalGroups,assertOutgoing,digest} from '../src/planner.mjs';
 import {compileReviewed,restore,sha} from '../src/pronunciation.mjs';
 import {assessQuestionFocus} from '../src/focus.mjs';
@@ -40,7 +39,7 @@ test('source joins and exact voice identity determine deduplicated physical grou
   const wrong=requestFor(0);wrong.source_binding.info_id='other';assert.equal((await planner.plan(wrong)).holds[0].reason,'HOLD_ACTUAL_SOURCE_ACTOR_INFO_TEXT');
   const pathAttack=requestFor(0);pathAttack.source_binding.source_evidence={path:'unregistered.json',sha256:'0'.repeat(64)};assert.equal((await planner.plan(pathAttack)).holds[0].reason,'HOLD_UNREGISTERED_SOURCE');
 });
-test('source pin and actor/rank-type metadata conflict fail closed',async()=>{
+test('speaker and native-family metadata conflicts fail closed',async()=>{
   const wrongSex=requestFor(0);wrongSex.speaker.sex=1;assert.equal((await planner.plan(wrongSex)).speaker.status,'HOLD_SPEAKER_METADATA_CONFLICT');
   const wrongFamily=requestFor(0);wrongFamily.speaker.native_family='human/f';assert.equal((await planner.plan(wrongFamily)).speaker.status,'HOLD_NATIVE_FAMILY_SEX_CONFLICT');
   const badRef=requestFor(0);badRef.speaker.native_reference_sha256='bad';assert.equal((await planner.plan(badRef)).speaker.status,'HOLD_INVALID_NATIVE_REFERENCE');
