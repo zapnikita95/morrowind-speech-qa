@@ -1,0 +1,9 @@
+{
+  "rows": [
+    {"id":"demo-001","actor_id":"guard-north","text":"Все дома готовы."},
+    {"id":"demo-002","actor_id":"guard-south","text":"Все дома готовы."},
+    {"id":"demo-003","actor_id":"scribe","text":"Все дома готовы."},
+    {"id":"demo-004","actor_id":"guard-north","text":"Какие ещё письма?"},
+    {"id":"demo-005","actor_id":"visitor","text":"Все дома готовы."}
+  ]
+}

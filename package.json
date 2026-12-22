@@ -1,0 +1,13 @@
+{
+  "name": "morrowind-speech-qa",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Source-bound Russian dialogue speech QA, voice routing and repair controls",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node demo/run.mjs",
+    "serve": "node demo/serve.mjs"
+  }
+}
